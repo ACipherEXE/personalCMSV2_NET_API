@@ -280,7 +280,7 @@ namespace personalCMSV2_NET_API.Controllers
             return Ok(entry);
         }
         // Update an existing entry
-        [HttpPut("entry/{Id}")]
+        [HttpPatch("entry/{Id}")]
         public async Task<IActionResult> UpdateEntry(Guid Id, [FromBody] EditEntryFields entry)
         {
             var existingEntry = await _context.ContentEntry.FindAsync(Id);
