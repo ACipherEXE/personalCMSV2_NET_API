@@ -247,6 +247,45 @@ namespace personalCMSV2_NET_API.Controllers
             if (entry == null) return NotFound();
             return Ok(entry);
         }
+        // Get a specific entry and local output
+        [HttpGet("entry/{Id}/{locale}")]
+        public async Task<IActionResult> GetEntriesByModel(Guid Id, string locale)
+        {
+            var entry = await _context.ContentEntry
+            .Where(c => c.Id == Id)
+            .Select(c =>
+                c.Fields
+            ).FirstOrDefaultAsync();
+            if (entry == null) return NotFound();
+            
+            // If entry is found we have to take the fields and locale wanted and flatten the output
+            // EX: { description:"Latin vibes", title: "La Palma FM", href: "99.5 fm"}
+            var flat = entry.ToDictionary(
+            f => f.Key,
+            f => f.Value.TryGetValue(locale, out var value) ? value : null);
+            return Ok(flat);
+        }
+        // Get a specific entries by ModelUuid
+        [HttpGet("entry/model/{ModelUuid}")]
+        public async Task<IActionResult> GetEntriesByModel(string ModelUuid)
+        {
+            var entry = await _context.ContentEntry
+            .Where(c => c.ModelUuid == ModelUuid)
+            .Select(c => new
+            {
+                c.Id,
+                c.ModelUuid,
+                c.Fields,
+                c.CreatedAt,
+                c.UpdatedAt,
+                c.Name,
+                c.ModelName
+            }).ToListAsync();
+            if (entry == null) return NotFound();
+            return Ok(entry);
+        }
+
+        
 
         // Create a new entry
         [HttpPost("entry/create")]

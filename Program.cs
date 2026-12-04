@@ -27,7 +27,7 @@ builder.Services.AddOpenApi();
 builder.Services.AddCors(options =>
 {
     options.AddPolicy("DevFrontend", policy => policy
-        .WithOrigins("http://localhost:5173")// PersonalCMSV2 port
+        .WithOrigins("http://localhost:5173", "http://localhost:5174")// PersonalCMSV2 port
         .AllowAnyHeader()
         .AllowAnyMethod());
 });
@@ -43,7 +43,6 @@ if (app.Environment.IsDevelopment())
         options.SwaggerEndpoint("/openapi/v1.json", "personalCMSV2 API v1");
     });
 }
-
 app.UseCors("DevFrontend");
 app.UseHttpsRedirection();
 

@@ -14,7 +14,7 @@ POST {{localURL}}/api/PersonalCMSV2/model/create
 Content-Type: application/json
 Accept: application/json
 {
-  "ModelName": "Mobius Onetw0sss"
+  "ModelName": "Mobius Onetw0ssss"
 }
 ### Adds a new field to an existing model
 POST {{localURL}}/api/PersonalCMSV2/model/field/mobiusOnetw0ss
@@ -40,6 +40,25 @@ Accept: application/json
 ### Looks up a specific entry in the PersonalCMSV2 database
 GET {{localURL}}/api/PersonalCMSV2/entry/01a15570-b45c-75c9-b031-de80a046660e
 Accept: application/json
+### Flattens a entry with its locale
+GET {{localURL}}/api/PersonalCMSV2/entry/01a15570-b45c-75c9-b031-de80a046660e/en-US
+Accept: application/json
+{
+  "fields": {
+    "key": {
+      "en-US": "testEntrysss"
+    },
+    "test": {
+      "en-US": "TEST"
+    },
+    "test1": {
+      "en-US": "THIS"
+    },
+    "value": {
+      "en-US": "OUT2"
+    }
+  }
+}
 
 ### Creates a new entry in the PersonalCMSV2 database
 POST {{localURL}}/api/PersonalCMSV2/entry/create
@@ -47,11 +66,11 @@ Content-Type: application/json
 Accept: application/json
 {
   "ModelNameUuid": "localizationToken",
-  "EntryName": "Test Entrysss"
+  "EntryName": "This is a test"
 }
 
-### Creates a new entry in the PersonalCMSV2 database
-PUT {{localURL}}/api/PersonalCMSV2/entry/01a15570-b45c-75c9-b031-de80a046660e
+### Updates the entry in the PersonalCMSV2 database
+PATCH {{localURL}}/api/PersonalCMSV2/entry/01a15570-b45c-75c9-b031-de80a046660e
 Content-Type: application/json
 Accept: application/json
 {
