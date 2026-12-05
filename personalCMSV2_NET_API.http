@@ -4,6 +4,10 @@
 GET {{localURL}}/api/PersonalCMSV2/models
 Accept: application/json
 
+### Looks up all the models in a refrence in the PersonalCMSV2 database
+GET {{localURL}}/api/PersonalCMSV2/models/refrences
+Accept: application/json
+
 
 ### Looks up a specific model in the PersonalCMSV2 database
 GET {{localURL}}/api/PersonalCMSV2/model/mobiusOnetw0ss

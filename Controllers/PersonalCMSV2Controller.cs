@@ -112,6 +112,17 @@ namespace personalCMSV2_NET_API.Controllers
             return Ok(result);
 
         }
+        // Get all models as refrences
+        [HttpGet("models/refrences")]
+        public async Task<IActionResult> GetRefrences()
+        {
+            var result = await _context.ContentModel.Select(c => new
+            {
+                c.Uuid,
+                c.EntryName
+            }).ToListAsync();
+            return Ok(result);
+        }
         // Get a specific model by UUID
         [HttpGet("model/{uuid}")]
         public async Task<IActionResult> GetModel(string uuid)
