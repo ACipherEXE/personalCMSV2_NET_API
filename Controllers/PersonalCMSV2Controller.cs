@@ -277,7 +277,7 @@ namespace personalCMSV2_NET_API.Controllers
         }
         // Get a specific entry and local output
         [HttpGet("entry/{Id}/{locale}")]
-        public async Task<IActionResult> GetEntriesByModel(Guid Id, string locale)
+        public async Task<IActionResult> GetEntriesByModelFlat(Guid Id, string locale)
         {
             var entry = await _context.ContentEntry
             .Where(c => c.Id == Id)
@@ -357,42 +357,6 @@ namespace personalCMSV2_NET_API.Controllers
             _context.ContentEntry.Update(existingEntry);
             await _context.SaveChangesAsync();
             return Ok(existingEntry);
-        }
-
-
-        // Get a i18n stucture out of the entry this includes the refrences
-        [HttpGet("entry/getTranslations/{Id}")]
-        public async Task<IActionResult> GetEntry1(Guid Id)
-        {
-            var entry = await _context.ContentEntry
-            .Where(c => c.Id == Id)
-            .Select(c => new
-            {
-                c.Id,
-                c.ModelUuid,
-                c.Fields,
-                c.CreatedAt,
-                c.UpdatedAt,
-                c.Name,
-                c.ModelName
-            })
-            .FirstOrDefaultAsync();
-            var model = FindSpecificModel(entry.ModelUuid);
-            var modelFields = model.Fields;
-            //var entryFields = entry.Fields;
-            var referenceIds = modelFields
-            .Where(f => string.Equals(f.Type, "Refrence", StringComparison.OrdinalIgnoreCase))
-            .Select(f => f.Id)
-            .ToList();
-            var entryFields = JsonSerializer.SerializeToElement(entry.Fields);
-            var references = new Dictionary<string, JsonElement>();
-
-            foreach (var fieldId in referenceIds)
-            {
-                if (entryFields.TryGetProperty(fieldId, out var value))
-                    references[fieldId] = value.Clone();
-            }
-            return Ok(references);
         }
     }
 }

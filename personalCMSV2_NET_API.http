@@ -46,10 +46,10 @@ GET {{localURL}}/api/PersonalCMSV2/entries/ofModel/resource
 Accept: application/json
 
 ### Looks up a specific entry in the PersonalCMSV2 database
-GET {{localURL}}/api/PersonalCMSV2/entry/01a15570-b45c-75c9-b031-de80a046660e
+GET {{localURL}}/api/PersonalCMSV2/entry/01a24eeb-c6e0-7ecf-8e9c-32b223c05f18
 Accept: application/json
 ### Flattens a entry with its locale
-GET {{localURL}}/api/PersonalCMSV2/entry/01a23d6a-afa4-7a34-a15f-4cdc27b02240/en-US
+GET {{localURL}}/api/PersonalCMSV2/entry/01a24eeb-c6e0-7ecf-8e9c-32b223c05f18/en-US
 Accept: application/json
 
 ### Creates a new entry in the PersonalCMSV2 database
