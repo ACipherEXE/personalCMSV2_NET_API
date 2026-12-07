@@ -247,9 +247,7 @@ namespace personalCMSV2_NET_API.Controllers
             .Select(c => new
             {
                 c.Id,
-                c.ModelUuid,
-                c.Fields,
-                c.CreatedAt,
+                c.ModelUuid, 
                 c.UpdatedAt,
                 c.Name,
                 c.ModelName
