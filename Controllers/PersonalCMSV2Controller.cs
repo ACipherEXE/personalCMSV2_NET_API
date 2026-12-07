@@ -238,6 +238,25 @@ namespace personalCMSV2_NET_API.Controllers
 
             return Ok(result);
         }
+        // Get all entries of a spesific model
+        [HttpGet("entries/ofModel/{modelUuid}")]
+        public async Task<IActionResult> GetEntriesOfAnModel(string modelUuid)
+        {
+            var result = await _context.ContentEntry
+            .Where(c => c.ModelUuid == modelUuid)
+            .Select(c => new
+            {
+                c.Id,
+                c.ModelUuid,
+                c.Fields,
+                c.CreatedAt,
+                c.UpdatedAt,
+                c.Name,
+                c.ModelName
+            }).ToListAsync();
+
+            return Ok(result);
+        }
         // Get a specific entry by Id
         [HttpGet("entry/{Id}")]
         public async Task<IActionResult> GetEntry(Guid Id)

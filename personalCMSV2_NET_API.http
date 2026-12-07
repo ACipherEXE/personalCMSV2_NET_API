@@ -41,6 +41,10 @@ Accept: application/json
 GET {{localURL}}/api/PersonalCMSV2/entries/
 Accept: application/json
 
+### Looks up all the entries of a spesific model in the PersonalCMSV2 database
+GET {{localURL}}/api/PersonalCMSV2/entries/ofModel/resource
+Accept: application/json
+
 ### Looks up a specific entry in the PersonalCMSV2 database
 GET {{localURL}}/api/PersonalCMSV2/entry/01a15570-b45c-75c9-b031-de80a046660e
 Accept: application/json
